@@ -29,31 +29,47 @@ const ContactSection = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mock submission - save to localStorage for demo
-    const submissions = JSON.parse(localStorage.getItem('innovlytix-submissions') || '[]');
-    const newSubmission = {
-      ...formData,
-      id: Date.now(),
-      timestamp: new Date().toISOString()
-    };
-    submissions.push(newSubmission);
-    localStorage.setItem('innovlytix-submissions', JSON.stringify(submissions));
-    
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        reportType: '',
-        pricingTier: '',
-        message: ''
-      });
-    }, 3000);
+    setIsLoading(true);
+    setSubmitError('');
+
+    try {
+      const response = await axios.post(`${API}/contact-submission`, formData);
+      
+      if (response.data.success) {
+        setIsSubmitted(true);
+        setSubmissionId(response.data.submissionId);
+        
+        // Keep success state for 5 seconds, then reset
+        setTimeout(() => {
+          setIsSubmitted(false);
+          setSubmissionId('');
+          setFormData({
+            name: '',
+            email: '',
+            phone: '',
+            company: '',
+            reportType: '',
+            pricingTier: '',
+            message: ''
+          });
+        }, 5000);
+      } else {
+        setSubmitError(response.data.message || 'Submission failed. Please try again.');
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      if (error.response?.data?.message) {
+        setSubmitError(error.response.data.message);
+      } else if (error.response?.status === 422) {
+        setSubmitError('Please check your form data and try again.');
+      } else {
+        setSubmitError('Network error. Please check your connection and try again.');
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const reportTypes = [
