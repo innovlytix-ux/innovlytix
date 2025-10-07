@@ -18,6 +18,9 @@ const ContactSection = () => {
   });
   
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submissionId, setSubmissionId] = useState('');
 
   const handleInputChange = (e) => {
     setFormData({
