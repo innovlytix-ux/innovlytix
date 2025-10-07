@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, Shield, Search, AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
+import { FileText, Shield, Search, AlertTriangle, CheckCircle2, Clock, Microscope, TrendingUp, Database } from 'lucide-react';
 
 const ServicesSection = () => {
   const services = [
@@ -44,6 +44,27 @@ const ServicesSection = () => {
       description: 'Comprehensive technology landscape analysis verified by domain specialists.',
       aiDrawback: 'AI generates generic landscapes without strategic insights',
       ourSolution: 'Strategic experts provide actionable competitive intelligence'
+    },
+    {
+      icon: Microscope,
+      title: 'Prior Art Search',
+      description: 'Comprehensive prior art identification with expert validation and context.',
+      aiDrawback: 'AI may miss relevant non-patent literature and obscure references',
+      ourSolution: 'Research experts identify hidden prior art with deep domain knowledge'
+    },
+    {
+      icon: TrendingUp,
+      title: 'Novelty Search',
+      description: 'Innovation assessment with expert evaluation of patentability prospects.',
+      aiDrawback: 'AI cannot assess commercial viability and strategic value',
+      ourSolution: 'Business experts evaluate market potential and competitive positioning'
+    },
+    {
+      icon: Database,
+      title: 'Market Research',
+      description: 'Patent-driven market intelligence verified by industry specialists.',
+      aiDrawback: 'AI lacks real-world market dynamics understanding',
+      ourSolution: 'Market analysts provide actionable commercial insights and trends'
     }
   ];
 

@@ -14,9 +14,9 @@ const HeroSection = () => {
           <div className="space-y-8">
             <div>
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                Transform 
-                <span className="text-blue-600"> AI Patents</span> into 
-                <span className="text-blue-600"> Actionable Reports</span>
+                Transform Your 
+                <span className="text-blue-600"> AI Reports</span> into 
+                <span className="text-blue-600"> Actionable Business Intelligence</span>
               </h1>
               <p className="text-xl text-gray-600 mt-6 leading-relaxed">
                 Convert AI-generated patent reports into reliable, expert-verified insights. 
@@ -33,7 +33,7 @@ const HeroSection = () => {
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform duration-200" size={20} />
               </button>
               <div className="text-center sm:text-left">
-                <p className="text-2xl font-bold text-blue-600">$500/Report</p>
+                <p className="text-2xl font-bold text-blue-600">$499/Report</p>
                 <p className="text-sm text-gray-600">Expert-verified results</p>
               </div>
             </div>
