@@ -308,12 +308,36 @@ const ContactSection = () => {
                       </p>
                     </div>
 
+                    {submitError && (
+                      <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-400 flex items-start space-x-3">
+                        <AlertCircle className="text-red-500 flex-shrink-0 mt-0.5" size={20} />
+                        <div>
+                          <p className="text-red-800 font-medium">Submission Error</p>
+                          <p className="text-red-700 text-sm mt-1">{submitError}</p>
+                        </div>
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center group"
+                      disabled={isLoading}
+                      className={`w-full px-8 py-4 rounded-lg transition-colors duration-200 flex items-center justify-center group ${
+                        isLoading 
+                          ? 'bg-gray-400 cursor-not-allowed' 
+                          : 'bg-blue-600 hover:bg-blue-700'
+                      } text-white`}
                     >
-                      Submit Project Request
-                      <Send className="ml-2 group-hover:translate-x-1 transition-transform duration-200" size={20} />
+                      {isLoading ? (
+                        <>
+                          <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                          Submitting...
+                        </>
+                      ) : (
+                        <>
+                          Submit Project Request
+                          <Send className="ml-2 group-hover:translate-x-1 transition-transform duration-200" size={20} />
+                        </>
+                      )}
                     </button>
                   </form>
 
