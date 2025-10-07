@@ -74,6 +74,80 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+@api_router.post("/contact-submission", response_model=dict)
+async def create_contact_submission(submission: ContactSubmissionCreate):
+    try:
+        # Create submission object
+        submission_dict = submission.dict()
+        submission_obj = ContactSubmission(**submission_dict)
+        
+        # Check for duplicate email in recent submissions (last 24 hours)
+        recent_cutoff = datetime.utcnow() - timedelta(hours=24)
+        existing_submission = await db.contact_submissions.find_one({
+            "email": submission.email,
+            "timestamp": {"$gte": recent_cutoff}
+        })
+        
+        if existing_submission:
+            logger.warning(f"Duplicate submission attempt from email: {submission.email}")
+            return {
+                "success": False,
+                "message": "A submission from this email was already received in the last 24 hours. Our team will contact you soon.",
+                "submissionId": None
+            }
+        
+        # Insert into database
+        result = await db.contact_submissions.insert_one(submission_obj.dict())
+        
+        logger.info(f"New contact submission received from {submission.name} ({submission.email})")
+        
+        return {
+            "success": True,
+            "message": "Submission received successfully! Our team will contact you within 2 hours during business hours.",
+            "submissionId": submission_obj.id,
+            "estimatedResponse": "2 hours during business hours"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error processing contact submission: {str(e)}")
+        return {
+            "success": False,
+            "message": "An error occurred while processing your submission. Please try again or contact us directly at contact@innovlytix.com",
+            "submissionId": None
+        }
+
+@api_router.get("/contact-submissions", response_model=dict)
+async def get_contact_submissions(skip: int = 0, limit: int = 50):
+    try:
+        # Get total count
+        total = await db.contact_submissions.count_documents({})
+        
+        # Get submissions with pagination, sorted by most recent
+        submissions = await db.contact_submissions.find().sort("timestamp", -1).skip(skip).limit(limit).to_list(limit)
+        
+        # Convert ObjectId to string and format response
+        formatted_submissions = []
+        for submission in submissions:
+            submission['_id'] = str(submission['_id'])
+            formatted_submissions.append(submission)
+        
+        return {
+            "success": True,
+            "submissions": formatted_submissions,
+            "total": total,
+            "skip": skip,
+            "limit": limit
+        }
+        
+    except Exception as e:
+        logger.error(f"Error retrieving contact submissions: {str(e)}")
+        return {
+            "success": False,
+            "message": "Error retrieving submissions",
+            "submissions": [],
+            "total": 0
+        }
+
 # Include the router in the main app
 app.include_router(api_router)
 
