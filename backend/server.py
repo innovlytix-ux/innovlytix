@@ -50,7 +50,7 @@ class ContactSubmission(BaseModel):
 
 class ContactSubmissionCreate(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
-    email: str = Field(..., regex=r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
+    email: str = Field(..., pattern=r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
     phone: str = Field(..., min_length=10, max_length=20)
     company: str = Field(..., min_length=2, max_length=100)
     reportType: str = Field(..., min_length=1)
