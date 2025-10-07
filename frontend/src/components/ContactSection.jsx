@@ -9,6 +9,7 @@ const ContactSection = () => {
     phone: '',
     company: '',
     reportType: '',
+    pricingTier: '',
     message: ''
   });
   
@@ -42,6 +43,7 @@ const ContactSection = () => {
         phone: '',
         company: '',
         reportType: '',
+        pricingTier: '',
         message: ''
       });
     }, 3000);
@@ -54,7 +56,16 @@ const ContactSection = () => {
     'Infringement Analysis',
     'SEP Reports',
     'Patent Landscape',
+    'Prior Art Search',
+    'Novelty Search',
+    'Market Research',
     'Other'
+  ];
+
+  const pricingTiers = [
+    'Essential Verification ($499)',
+    'Professional Assurance ($799)',
+    'Enterprise Partnership (Custom)'
   ];
 
   return (
@@ -137,7 +148,7 @@ const ContactSection = () => {
                 <>
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">Start Your Project</h3>
                   <p className="text-gray-600 mb-8">
-                    Tell us about your AI-generated report and we'll provide expert verification for just $500.
+                    Tell us about your AI-generated report and we'll provide expert verification starting at $499.
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -205,22 +216,42 @@ const ContactSection = () => {
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Report Type *
-                      </label>
-                      <select
-                        name="reportType"
-                        value={formData.reportType}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
-                      >
-                        <option value="">Select report type...</option>
-                        {reportTypes.map((type, index) => (
-                          <option key={index} value={type}>{type}</option>
-                        ))}
-                      </select>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Report Type *
+                        </label>
+                        <select
+                          name="reportType"
+                          value={formData.reportType}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                        >
+                          <option value="">Select report type...</option>
+                          {reportTypes.map((type, index) => (
+                            <option key={index} value={type}>{type}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Pricing Tier *
+                        </label>
+                        <select
+                          name="pricingTier"
+                          value={formData.pricingTier}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                        >
+                          <option value="">Select pricing tier...</option>
+                          {pricingTiers.map((tier, index) => (
+                            <option key={index} value={tier}>{tier}</option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
 
                     <div>
@@ -252,6 +283,28 @@ const ContactSection = () => {
                       <Send className="ml-2 group-hover:translate-x-1 transition-transform duration-200" size={20} />
                     </button>
                   </form>
+
+                  {/* Direct Email Contact */}
+                  <div className="mt-8 p-6 bg-gray-50 rounded-lg border-t-4 border-blue-600">
+                    <div className="text-center">
+                      <Mail className="text-blue-600 mx-auto mb-3" size={32} />
+                      <h4 className="font-bold text-gray-900 mb-2">Prefer Email?</h4>
+                      <p className="text-gray-600 mb-3">
+                        You can directly share your report at our email:
+                      </p>
+                      <div className="bg-white p-4 rounded-lg border border-blue-200">
+                        <a 
+                          href="mailto:contact@innovlytix.com" 
+                          className="text-blue-600 font-semibold hover:text-blue-700 transition-colors duration-200 text-lg"
+                        >
+                          contact@innovlytix.com
+                        </a>
+                      </div>
+                      <p className="text-sm text-gray-500 mt-3">
+                        Include your contact details and project requirements
+                      </p>
+                    </div>
+                  </div>
                 </>
               )}
             </div>

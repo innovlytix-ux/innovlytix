@@ -39,10 +39,22 @@ const Header = () => {
               What We Do
             </button>
             <button 
+              onClick={() => scrollToSection('pricing')}
+              className="text-gray-700 hover:text-blue-600 transition-colors duration-200"
+            >
+              Pricing
+            </button>
+            <button 
               onClick={() => scrollToSection('process')}
               className="text-gray-700 hover:text-blue-600 transition-colors duration-200"
             >
               Our Process
+            </button>
+            <button 
+              onClick={() => scrollToSection('blog')}
+              className="text-gray-700 hover:text-blue-600 transition-colors duration-200"
+            >
+              Blog
             </button>
             <button 
               onClick={() => scrollToSection('contact')}
@@ -93,10 +105,22 @@ const Header = () => {
                 What We Do
               </button>
               <button 
+                onClick={() => scrollToSection('pricing')}
+                className="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-200"
+              >
+                Pricing
+              </button>
+              <button 
                 onClick={() => scrollToSection('process')}
                 className="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-200"
               >
                 Our Process
+              </button>
+              <button 
+                onClick={() => scrollToSection('blog')}
+                className="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-200"
+              >
+                Blog
               </button>
               <button 
                 onClick={() => scrollToSection('contact')}

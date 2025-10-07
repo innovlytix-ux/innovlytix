@@ -2,10 +2,10 @@
 export const mockData = {
   company: {
     name: 'Innovlytix',
-    tagline: 'Transform AI Patents into Actionable Reports',
+    tagline: 'Transform Your AI Reports into Actionable Business Intelligence',
     description: 'We help clients make AI-generated patent reports verifiable by human intelligence using context, intuition, and objectives.',
     experience: '10+ Years',
-    pricing: '$500/report'
+    pricing: '$499/report'
   },
   
   contact: {
@@ -27,7 +27,49 @@ export const mockData = {
     'FTO Analysis',
     'Infringement Analysis',
     'SEP Reports',
-    'Patent Landscape'
+    'Patent Landscape',
+    'Prior Art Search',
+    'Novelty Search',
+    'Market Research'
+  ],
+
+  pricingTiers: [
+    {
+      name: 'Essential Verification',
+      price: '$499',
+      features: [
+        'AI Report Verification by Domain Expert',
+        'Quality Assurance Review',
+        'Basic Error Detection & Correction',
+        'Standard Turnaround (3-5 Days)',
+        'Email Support',
+        'PDF Report with Expert Annotations'
+      ]
+    },
+    {
+      name: 'Professional Assurance',
+      price: '$799',
+      features: [
+        'Everything in Essential Verification',
+        'Senior Expert Review (10+ Years Experience)',
+        'Strategic Business Recommendations',
+        'Priority Turnaround (1-2 Days)',
+        'Phone & Email Support',
+        'Executive Summary with Key Insights'
+      ]
+    },
+    {
+      name: 'Enterprise Partnership',
+      price: 'Custom',
+      features: [
+        'All Professional Features Included',
+        'Dedicated Expert Team Assignment',
+        'Custom Workflows & Processes',
+        'Same-Day Turnaround Available',
+        'Dedicated Account Manager',
+        'Custom Integration with Your Systems'
+      ]
+    }
   ],
   
   workflow: [
@@ -63,7 +105,10 @@ export const mockData = {
     'AI may overlook jurisdiction-specific patent landscapes',
     'AI lacks understanding of real-world product implementations',
     'AI misses complex standard relationships and licensing implications',
-    'AI generates generic landscapes without strategic insights'
+    'AI generates generic landscapes without strategic insights',
+    'AI may miss relevant non-patent literature and obscure references',
+    'AI cannot assess commercial viability and strategic value',
+    'AI lacks real-world market dynamics understanding'
   ],
   
   ourSolutions: [
@@ -72,7 +117,10 @@ export const mockData = {
     'Geographic and domain experts ensure comprehensive risk assessment', 
     'Technical experts analyze actual product features against patent claims',
     'Standards experts provide deep technical and commercial insights',
-    'Strategic experts provide actionable competitive intelligence'
+    'Strategic experts provide actionable competitive intelligence',
+    'Research experts identify hidden prior art with deep domain knowledge',
+    'Business experts evaluate market potential and competitive positioning',
+    'Market analysts provide actionable commercial insights and trends'
   ],
   
   benefits: [
@@ -86,24 +134,45 @@ export const mockData = {
   
   testimonials: [
     {
-      name: 'Sarah Johnson',
+      name: 'Dr. Sarah Johnson',
       company: 'TechLaw Partners',
       role: 'Senior Patent Attorney',
-      quote: 'Innovlytix transformed our patent analysis workflow. Their expert verification caught critical issues that AI missed.',
+      quote: 'Innovlytix transformed our patent analysis workflow. Their expert verification caught critical issues that our AI tools completely missed.',
       rating: 5
     },
     {
-      name: 'Dr. Michael Chen', 
+      name: 'Michael Chen', 
       company: 'Innovation Corp',
       role: 'R&D Director',
-      quote: 'The quality and speed of their verified reports helped us make confident IP decisions in competitive markets.',
+      quote: 'The speed and accuracy of Innovlytix verification services helped us make confident IP decisions in highly competitive markets.',
       rating: 5
     },
     {
       name: 'Emma Rodriguez',
-      company: 'StartupLegal',  
+      company: 'StartupLegal Advisors',  
       role: 'IP Consultant',
-      quote: 'Cost-effective solution that combines AI efficiency with human expertise. Game changer for our clients.',
+      quote: 'Cost-effective solution that perfectly combines AI efficiency with human expertise. Innovlytix has become our go-to partner.',
+      rating: 5
+    },
+    {
+      name: 'Dr. James Wilson',
+      company: 'BioTech Innovations',
+      role: 'Chief Technology Officer',
+      quote: 'Working with Innovlytix for our pharmaceutical patent landscape analysis was exceptional. Their insights directly influenced our R&D strategy.',
+      rating: 5
+    },
+    {
+      name: 'Lisa Thompson',
+      company: 'Global Manufacturing Inc',
+      role: 'IP Strategy Manager',
+      quote: 'The Enterprise Partnership with Innovlytix has streamlined our entire IP verification process with dedicated expert support.',
+      rating: 5
+    },
+    {
+      name: 'David Park',
+      company: 'Semiconductor Solutions',
+      role: 'Patent Portfolio Manager',
+      quote: 'Innovlytix expert verification saved us from a potential $50M licensing dispute by revealing critical prior art AI missed.',
       rating: 5
     }
   ]
