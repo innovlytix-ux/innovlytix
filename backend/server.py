@@ -35,6 +35,28 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class ContactSubmission(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    company: str
+    reportType: str
+    pricingTier: str
+    message: str = ""
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    status: str = Field(default="new")
+    source: str = Field(default="website")
+
+class ContactSubmissionCreate(BaseModel):
+    name: str = Field(..., min_length=2, max_length=100)
+    email: str = Field(..., regex=r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
+    phone: str = Field(..., min_length=10, max_length=20)
+    company: str = Field(..., min_length=2, max_length=100)
+    reportType: str = Field(..., min_length=1)
+    pricingTier: str = Field(..., min_length=1)
+    message: str = Field(default="", max_length=1000)
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
