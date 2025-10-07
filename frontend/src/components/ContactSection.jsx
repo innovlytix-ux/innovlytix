@@ -1,0 +1,265 @@
+import React, { useState } from 'react';
+import { Phone, Mail, MapPin, Send, CheckCircle } from 'lucide-react';
+import { mockData } from '../mock';
+
+const ContactSection = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    reportType: '',
+    message: ''
+  });
+  
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleInputChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Mock submission - save to localStorage for demo
+    const submissions = JSON.parse(localStorage.getItem('innovlytix-submissions') || '[]');
+    const newSubmission = {
+      ...formData,
+      id: Date.now(),
+      timestamp: new Date().toISOString()
+    };
+    submissions.push(newSubmission);
+    localStorage.setItem('innovlytix-submissions', JSON.stringify(submissions));
+    
+    setIsSubmitted(true);
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        reportType: '',
+        message: ''
+      });
+    }, 3000);
+  };
+
+  const reportTypes = [
+    'Invalidation Analysis',
+    'Claim Chart Analysis',
+    'FTO Analysis',
+    'Infringement Analysis',
+    'SEP Reports',
+    'Patent Landscape',
+    'Other'
+  ];
+
+  return (
+    <section id="contact" className="py-20 bg-gradient-to-br from-blue-50 to-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-gray-900 mb-6">
+            Ready to <span className="text-blue-600">Get Started?</span>
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Transform your AI-generated patent reports into reliable, actionable intelligence. 
+            Share your project details and we'll start working on it immediately.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          {/* Contact Information */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-2xl p-8 shadow-lg h-fit">
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">Get in Touch</h3>
+              
+              <div className="space-y-6">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-blue-100 p-3 rounded-lg">
+                    <Phone className="text-blue-600" size={20} />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900">Phone</p>
+                    <p className="text-gray-600">{mockData.contact.phone}</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="bg-blue-100 p-3 rounded-lg">
+                    <Mail className="text-blue-600" size={20} />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900">Email</p>
+                    <p className="text-gray-600">{mockData.contact.email}</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="bg-blue-100 p-3 rounded-lg">
+                    <MapPin className="text-blue-600" size={20} />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900">Office</p>
+                    <p className="text-gray-600">{mockData.contact.address}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 p-6 bg-blue-50 rounded-xl">
+                <h4 className="font-bold text-blue-900 mb-2">Quick Response Guarantee</h4>
+                <p className="text-blue-700 text-sm">
+                  We typically respond within 2 hours during business hours. 
+                  Your project will be assigned to a domain expert within 24 hours.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="lg:col-span-2">
+            <div className="bg-white rounded-2xl p-8 shadow-lg">
+              {isSubmitted ? (
+                <div className="text-center py-12">
+                  <CheckCircle className="text-green-500 mx-auto mb-6" size={64} />
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Thank You!</h3>
+                  <p className="text-gray-600 mb-4">
+                    Your project has been submitted successfully. Our team will review your requirements 
+                    and get back to you within 2 hours.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    You will receive a confirmation email with project details and next steps.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Start Your Project</h3>
+                  <p className="text-gray-600 mb-8">
+                    Tell us about your AI-generated report and we'll provide expert verification for just $500.
+                  </p>
+
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                          placeholder="Your full name"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                          placeholder="your.email@company.com"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Phone Number *
+                        </label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                          placeholder="+1 (555) 123-4567"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Company Name *
+                        </label>
+                        <input
+                          type="text"
+                          name="company"
+                          value={formData.company}
+                          onChange={handleInputChange}
+                          required
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                          placeholder="Your company name"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Report Type *
+                      </label>
+                      <select
+                        name="reportType"
+                        value={formData.reportType}
+                        onChange={handleInputChange}
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                      >
+                        <option value="">Select report type...</option>
+                        {reportTypes.map((type, index) => (
+                          <option key={index} value={type}>{type}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Project Details
+                      </label>
+                      <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        rows={4}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
+                        placeholder="Describe your AI-generated report and specific verification requirements..."
+                      />
+                    </div>
+
+                    <div className="bg-blue-50 p-4 rounded-lg">
+                      <p className="text-sm text-blue-800">
+                        <strong>What happens next:</strong> After submission, you'll receive a project 
+                        confirmation email with upload instructions for your AI report and timeline details.
+                      </p>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center group"
+                    >
+                      Submit Project Request
+                      <Send className="ml-2 group-hover:translate-x-1 transition-transform duration-200" size={20} />
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;
