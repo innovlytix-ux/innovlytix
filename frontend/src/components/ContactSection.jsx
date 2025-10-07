@@ -161,8 +161,18 @@ const ContactSection = () => {
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Thank You!</h3>
                   <p className="text-gray-600 mb-4">
                     Your project has been submitted successfully. Our team will review your requirements 
-                    and get back to you within 2 hours.
+                    and get back to you within 2 hours during business hours.
                   </p>
+                  {submissionId && (
+                    <div className="bg-blue-50 p-4 rounded-lg mb-4">
+                      <p className="text-sm text-blue-800">
+                        <strong>Submission ID:</strong> {submissionId}
+                      </p>
+                      <p className="text-sm text-blue-600 mt-1">
+                        Please save this ID for your reference
+                      </p>
+                    </div>
+                  )}
                   <p className="text-sm text-gray-500">
                     You will receive a confirmation email with project details and next steps.
                   </p>
